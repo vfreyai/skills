@@ -3,7 +3,7 @@
 #   sh scripts/publish-downloads.sh v1.0.0-beta.3        (creates the release, or updates the files of an existing one)
 #   sh scripts/publish-downloads.sh v1.0.0-beta.3 --check   (build and verify only, publish nothing)
 #
-# IMPORTANT: the README links use https://github.com/vfreyai/skills/releases/latest/download/<file>.zip. GitHub's "latest" ignores
+# IMPORTANT: the README links use https://github.com/vfreyai/vfrey-skills/releases/latest/download/<file>.zip. GitHub's "latest" ignores
 # pre-releases, so the release must be a NORMAL release marked --latest, even though the version is 1.0.0-beta.x. Never pass --prerelease.
 set -eu
 cd "$(dirname "$0")/.."
@@ -37,8 +37,8 @@ vfrey skills $version: the vfrey skill and $styles video styles as zips. Unzip i
 vfrey-complete.zip has everything; vfrey-styles-all.zip has every style; vfrey-bundle-*.zip are themed groups; vfrey-style-<name>.zip is one style.
 Check a download with: shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 NOTES
-if gh release view "$tag" -R vfreyai/skills >/dev/null 2>&1; then
-  gh release upload "$tag" dist/downloads/* --clobber -R vfreyai/skills
+if gh release view "$tag" -R vfreyai/vfrey-skills >/dev/null 2>&1; then
+  gh release upload "$tag" dist/downloads/* --clobber -R vfreyai/vfrey-skills
 else
-  gh release create "$tag" dist/downloads/* --latest --title "vfrey skills $version" --notes-file dist/release-notes.md -R vfreyai/skills
+  gh release create "$tag" dist/downloads/* --latest --title "vfrey skills $version" --notes-file dist/release-notes.md -R vfreyai/vfrey-skills
 fi
