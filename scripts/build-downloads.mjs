@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the downloadable zips of the skills repo (vfreyai/skills) into dist/downloads/. Runs inside the export (README.md, skills/ next to it),
+// Builds the downloadable zips of the skills repo (vfreyai/vfrey-skills) into dist/downloads/. Runs inside the export (README.md, skills/ next to it),
 // copied there by scripts/export-skills.mjs, and has no dependencies beyond Node.
 //   node scripts/build-downloads.mjs [--skills DIR] [--out DIR]
 // One zip per style (vfrey-style-<name>.zip), every style (vfrey-styles-all.zip), the vfrey skill with every style (vfrey-complete.zip) and a few
@@ -17,7 +17,7 @@ export const STYLE_PREFIX = "vfrey-style-";
 /** Style skills that exist in skills/ but are not published yet. Remove a slug here to export it (the README, zips, GIFs and manifest follow). */
 export const UNPUBLISHED_STYLES = [];
 /** The stable download address of the newest release. GitHub's `latest` skips pre-releases, so the release itself must not be one. */
-export const DOWNLOAD_BASE = "https://github.com/vfreyai/skills/releases/latest/download";
+export const DOWNLOAD_BASE = "https://github.com/vfreyai/vfrey-skills/releases/latest/download";
 
 /** The themed bundles: every style appears in exactly one. Slugs are the folder name without `vfrey-style-`. */
 export const BUNDLES = [
