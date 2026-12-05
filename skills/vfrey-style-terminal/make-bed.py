@@ -11,8 +11,9 @@ same file.
   python3 make-bed.py --timing scenes/<idea>/vfrey/timing.json --cues scenes/<idea>/cues.js --out music/bed.wav
       Bed as long as the film, with accents from the scene's own cue sheet.
 
-The cue sheet is the file the scene loads with <script src="cues.js">: `window.CUES = [ ...JSON... ];`
-(a plain .json list works too). Each cue has one anchor and one sound:
+The cue sheet is a file of its own: a plain JSON list, `[ ...cues... ]` (a file with `window.CUES = [ ...JSON... ];` works too).
+The starter scene keeps its sheet inline in index.html as `window.CUES`; copy that array into scenes/<idea>/cues.json. Do not pass
+index.html itself: the last "]" of a whole page is not the end of the list. Each cue has one anchor and one sound:
   anchor  "line": 2            the start of script line 2 (count from 0)
           "word": [2, "seven"] the first word of line 2 that starts with "seven"
           "at": 3.2            a time in seconds
@@ -23,7 +24,7 @@ The cue sheet is the file the scene loads with <script src="cues.js">: `window.C
           beep   one soft beep            ok     two rising beeps (a good result)
           alert  two falling buzzes (the one alert moment)   boom  a low thump under a headline number
           whoosh a noise sweep for a screen clear, scroll or pane split
-  optional "gain" (1 is the default level).
+  optional "gain": a linear multiplier on that sound's own level. 1 (or left out) is the default, 0.5 is half as loud, 2 twice as loud.
 """
 import argparse
 import json
@@ -37,7 +38,7 @@ SR = 44100
 ap = argparse.ArgumentParser(description="Music bed and accents for the vfrey terminal style.")
 ap.add_argument("--timing", help="the scene's vfrey/timing.json (gives the length and the word times)")
 ap.add_argument("--duration", type=float, help="length in seconds when there is no --timing")
-ap.add_argument("--cues", help="the scene's cues.js (or a .json list)")
+ap.add_argument("--cues", help="the cue sheet: a JSON list in its own file (scenes/<idea>/cues.json), copied from the scene's window.CUES; not index.html")
 ap.add_argument("--out", required=True, help="the WAV file to write")
 args = ap.parse_args()
 def _plain_error(kind, err, tb):

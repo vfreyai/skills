@@ -19,7 +19,7 @@ About 30 MB in `node_modules`. This was proven with three.js 0.187; a newer vers
 npx vfrey styles start real-3d scenes/<idea>
 ```
 
-This copies `starter.html` to `scenes/<idea>/index.html`, `scene-starter.js` to `src/<idea>/scene.js` and `glsl.js` to `src/<idea>/glsl.js`, and prints the bundle commands. It does not install three.js (step 1 does).
+This copies `starter.html` to `scenes/<idea>/index.html`, `scene-starter.js` to `src/<idea>/scene.js`, and `glsl.js` and `village-kit.js` to `src/<idea>/`, and prints the bundle commands. It does not install three.js (step 1 does).
 
 The source lives in `src/<idea>/` (outside the scene folder); only the bundle goes into `scenes/<idea>/`. `scene-starter.js` is a working skeleton: a star, a lit world, a sky, bloom, a three-shot camera, two tags. Keep the plumbing, replace the cast, the shots and the cues.
 
@@ -82,6 +82,8 @@ npx vfrey render --scene scenes/<idea> --engine vfrey-render --script scripts/<i
 
 A still takes a few seconds; the full film (`tick`, as the vfrey skill describes) about 1.5 to 3.5 minutes for 35 s. The first preview is timed by an estimated voice: after the first full render, check the stills again at the real word times. If a still shows a green box of text, that is the scene's own error message: fix it, rebuild, render again.
 
+Iterate with `--draft` (`render --scene ... --draft`, or `tick ... --draft`): about 480p at 12 fps, and the starter reads `vfrey.draft` to skip the bloom composer and its MSAA target, so a draft costs a fraction of a full render. Keep that switch in your scene (and add the same one to any other expensive pass). A draft is for motion, timing and story; judge glow and edges only on the final full render, which you make once, without `--draft`.
+
 ## 6. Recipes for `render(t)`
 
 - A HUD number that follows the journey: keep `[time, value]` keys, interpolate geometrically between them (`exp(lerp(log a, log b, s))`), format it, and write `textContent`.
@@ -89,3 +91,21 @@ A still takes a few seconds; the full film (`tick`, as the vfrey skill describes
 - A hard cut to a second world: build `sceneB`, `cameraB` and `composerB`; in `render` choose which composer to draw by `t`; flash `#flash` with `opacity = sm(tc - 0.22, tc - 0.01, t) * (1 - sm(tc + 0.02, tc + 0.5, t))`.
 - A road for an empty distance: two `line()` rails along the path and points for posts; fade in over 0.4 s, put the camera behind the far target (`dir` about `(-0.97, 0.12, 0.2)`) and shrink `D` from the whole distance to the arrival distance.
 - Fog or haze: multiply a body's colour by `exp(-distance * k)` in its fragment shader.
+
+## 7. Village kit (optional): trees, a volcano, houses, a fountain
+
+`village-kit.js` is copied next to `scene.js` by `styles start`; the starter does not import it, so a space film pays nothing for it. For a village, valley or landscape film (a fly-over, a market, a mountain), import it and keep the rest of the starter's plumbing:
+
+```js
+import { createKit } from "./village-kit.js";
+const kit = createKit({ scene, seed: 7 });                      // draft follows vfrey.draft
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const sky = kit.sky(); kit.sun(); kit.clouds({ count: 18 });    // set sky.position to the camera's each frame
+const vol = kit.volcano({ cx: 0, cz: -780 });                   // cone, crater lake, lava streams, smoke plume
+kit.forest({ count: 9000, area: { x0: -900, x1: 900, z0: -1250, z1: 300 }, ground: (x, z) => Math.max(vol.height(x, z) - 3, 0), skip: (x, z) => Math.hypot(x, z) < 82 || vol.height(x, z) > 105 });
+const fountain = kit.fountain({ x: 0, z: 0 });                  // basin, two bowls, 160 water drops
+kit.church({ x: -4, z: -44 }); kit.village({ skip: (x, z) => Math.hypot(x + 4, z + 44) < 24 });   // rings of houses
+// in render(t): vol.update(t); fountain.update(t);
+```
+
+`kit.house({ x, y, z, w, d, h, face })` places one house; `kit.mat`, `kit.box`, `kit.cyl` and `kit.sph` are the primitives it is made of, for your own stalls, carts or props. Everything is plain three.js, with trees and drops instanced. Under `--draft` the kit uses 40% of the trees, half the volcano mesh resolution, fewer smoke puffs, lower sphere detail and a 1024 shadow map instead of 4096; switch the bloom composer off yourself, as the starter does (step 5). The kit gives the pieces, not a picture: choose the camera path, colours and the order of the shots for the idea, and keep the lava above 1.0 (HDR) so bloom lights it on the full render.

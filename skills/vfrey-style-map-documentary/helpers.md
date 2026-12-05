@@ -1,6 +1,6 @@
 # Map documentary: code to copy
 
-Paste the page shell, then the blocks as one `scene.js` (the shell loads it). Run `python3 make-textures.py --out scenes/<idea>` once (next to this file, standard library only) to write the three tileable textures the page uses: `paper.png`, `sea.png`, `grain.png`. Add them to `assets.json` as generated. `tl` is `vfrey.timeline()`. Coastlines are yours to draw by hand as `[lon, lat]` rings (1 to 3 degrees of accuracy is enough, no downloaded data); the demo below is two invented blobs.
+Paste the page shell, then the blocks as one `scene.js` (the shell loads it). Run `python3 make-textures.py --out scenes/<idea>` once (next to this file, standard library only) to write `paper.png`, `sea.png`, `grain.png`; add them to `assets.json` as generated. `tl` is `vfrey.timeline()`. Draw coastlines by hand as `[lon, lat]` rings (1 to 3 degrees of accuracy, no downloaded data); the demo below is two invented blobs.
 
 ## Page shell
 
@@ -77,7 +77,7 @@ Paste the page shell, then the blocks as one `scene.js` (the shell loads it). Ru
 
 ## Setup, Mercator, hand-drawn data, ring preparation
 
-The flat map is Mercator with 8 px per degree. A ring whose mean longitude is below -12 is shifted by +360 so the map is Pacific-centred (`BASE`); `off` wraps each ring toward `BASE`. `densify` adds vertices so the globe fold bends smoothly.
+Mercator, 8 px per degree. A ring whose mean longitude is below -12 is shifted by +360 so the map is Pacific-centred (`BASE`); `off` wraps each ring toward `BASE`. `densify` adds vertices so the globe fold bends smoothly.
 
 ```js
 const tl = vfrey.timeline();
@@ -113,7 +113,7 @@ const dFlat = (pts, off, closed) => "M" + pts.map((p) => f1(mx(p[0] + off)) + " 
 
 ## Camera: one projection mirrored in CSS and JS
 
-The plane is an SVG in map pixels under `translate(540px, CY) perspective(1700px) rotateX(a) scale(k) translate(-fx, -fy)` (origin 0 0). Anything with a height (labels, the plane, clouds) is projected with its own `z` by `camProj`, which gives real parallax. `SS` is the state the timeline tweens; `draw()` repaints everything from `SS`.
+The plane is an SVG in map pixels under `translate(540px, CY) perspective(1700px) rotateX(a) scale(k) translate(-fx, -fy)` (origin 0 0). Anything with a height (labels, plane, clouds) is projected with its own `z` by `camProj` (real parallax). `SS` is the state the timeline tweens; `draw()` repaints from it.
 
 ```js
 const cam = { clon: 288, clat: 41, k: 1.9, a: 44 };

@@ -79,7 +79,7 @@ function ambient(par, seed, cols, n = 10) {
   tl.to(items, { y: "-=60", opacity: .15, duration: 3, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(DUR / 6) + 1, stagger: .17 }, 0); return g;
 }
 /* HUD readout: a box under the caption plate with a mono label and a dashed wave that scrolls.
-   y is the top of the box (design units). Keep y + 186 above 1760 so the AI-GENERATED label stays clear. */
+   y is the top of the box (design units). */
 function hud(par, txt, col, t, y) {
   y = Math.min(y ?? Math.round((vfrey.captionBox.top + vfrey.captionBox.height) / K + 30), 1760 - 186);
   const g = S("g", {}, par), L = glowG(g, col), mid = y + 126;

@@ -17,7 +17,7 @@ metadata:
 
 # Video style: Footage split
 
-This file teaches a look and a footage rule, never a topic. Apply it to the scene you write (`scenes/<idea>/index.html`, HTML + CSS + GSAP, engine `vfrey-render`); the script, voice and facts are yours, the footage is the person's. The vfrey skill's `scenes/craft.md` still holds for everything not said here. Start from `starter.html` next to this file (`npx vfrey styles start footage-split scenes/<idea>` creates the folder with it as `index.html` and lists the footage it finds); prepare the clips with `prep-footage.py` next to this file; code patterns are in `helpers.md` next to this file; the music script is `make-bed.py` next to this file.
+This file teaches a look and a footage rule, never a topic. Apply it to the scene you write (`scenes/<idea>/index.html`, HTML + CSS + GSAP, engine `vfrey-render`); the script, voice and facts are yours, the footage is the person's. The vfrey skill's `scenes/craft.md` still holds. Start from `starter.html` next to this file (`npx vfrey styles start footage-split scenes/<idea>` creates the folder with it as `index.html` and lists the footage it finds); prepare the clips with `prep-footage.py` next to this file; code patterns are in `helpers.md` next to this file; the music script is `make-bed.py` next to this file.
 
 Script pace: size the script from a voice sample, as `voice.md` in the vfrey skill says (`lineGap`; sample with `npx vfrey voice sample <voice> --script <file> --no-browser` and size the script by the words a second that sample prints for your voice).
 
@@ -32,16 +32,14 @@ Script pace: size the script from a voice sample, as `voice.md` in the vfrey ski
 
 ## Plan before coding
 
-The three rules every vfrey style follows (a film that breaks them reads as dead air; `frames.still` fails an 8-second hold and `frames.numbers` a number the script does not say):
+The three rules every vfrey style follows (`frames.still` fails an 8-second hold, `frames.numbers` a number the script does not say):
 1. **Change the hero picture on every script line, and finish the change before that line ends.** No hold past 3 seconds; a long line gets a second or third beat. Do not plan in acts of several lines: one line, one change.
 2. **The only numeral on a frame is the one that line says.** A count-up must not pass through other values while a different number is spoken: show the figure whole, on its line, and take it away before the next.
 3. **Frame 0 already shows a whole word and a picture of the first noun.** Nothing is still entering: no half-typed title, no cut-off glyph, no counter at 0.
 
-Keep scene graphics out of the bottom-right corner: the burned-in `AI-GENERATED` label owns it (about 322 x 58 px, right margin 72, bottom margin 56).
-
 ## 1. The look in three sentences, and the signature traits
 
-The frame is cut in two at its middle: the person's own footage fills one half edge to edge, and a dark ink panel fills the other with the point of each sentence in huge bold capitals. A yellow seam glows between the halves, a yellow title tag sits at the top, and a row of dots counts the sentences. A dark caption plate holds the spoken words, the active one in yellow, in vfrey's caption band; in the full layout the footage runs behind everything under a soft scrim.
+The frame is cut in two at its middle: the person's own footage fills one half edge to edge, a dark ink panel the other with the point of each sentence in huge bold capitals. A yellow seam glows between the halves, a yellow title tag sits at the top, a row of dots counts the sentences. A dark caption plate in vfrey's caption band holds the spoken words, the active one yellow; in the full layout the footage runs behind everything under a soft scrim.
 
 Signature traits (each checkable on a frame):
 1. A hard horizontal split at y 960 (top and bottom layouts), each half 1080 x 960, no gap.
@@ -73,7 +71,7 @@ Ratios: footage about 50% of the frame (100% in the full layout); accent at most
 
 - Halves: 1080 x 960 each, square corners, no border; the seam is the only line.
 - Tag and plate are stadiums (radius 32 and 40); dots are circles. The plate has a 3 px `rgba(255,255,255,.12)` edge and a deep shadow.
-- Light: the footage is the light; the panel glow sits top-right. Shadows only under the plate.
+- The footage is the light; the panel glow sits top-right. Shadows only under the plate.
 
 ## 4. Characters and objects
 
@@ -95,20 +93,12 @@ Caption plate: `rgba(13,15,20,.92)`, radius 40, left/right 36, height 205, top =
 ## 6. Composition
 
 - Layouts: `top` (footage above, the point below: the default for talking clips and b-roll), `bottom` (the point above, footage below: the gameplay-loop layout), `full` (footage behind everything with a scrim). Set `LAYOUT` in the starter and the same `--slot` in `prep-footage.py`.
-- Safe area: the tag at y 214; key phrases inside x 50 to 940; nothing readable in the bottom 20% or the right 13%; the bottom-right 322 x 58 corner stays clear for the `AI-GENERATED` label.
-- Full frame around the caption band: the plate sits at `--vf-caption-at`; the panel (or the footage) runs behind it to the bottom edge, so no band is empty.
-- In the `top` layout the key phrase sits at y 1004, in the panel above the caption band; in `bottom` and `full` it sits at y 330. The subject of the footage stays in the middle of its half: trim and crop so it is not under the tag.
+- Safe area: the tag at y 214; key phrases inside x 50 to 940; nothing readable in the bottom 20% or the right 13%.
+- The plate sits at `--vf-caption-at`; the panel (or the footage) runs behind it to the bottom edge, so no band is empty.
+- In the `top` layout the key phrase sits at y 1004, in the panel above the caption band; in `bottom` and `full` it sits at y 330. The footage subject stays in the middle of its half, not under the tag.
 - Large type: a key phrase that does not fit two lines at 72 px is too long; cut it to two to four words.
 
-Named shot types:
-```
-A  Top split (default)   B  Bottom split (loop)    C  Full bleed            D  Pointer
-[ tag over footage ]     [ tag              ]      [ tag over footage ]     [ footage + ring ]
-[ FOOTAGE          ]     [ KEY PHRASE       ]      [ KEY PHRASE       ]     [ seam             ]
-[ ===== seam ===== ]     [ ===== seam ===== ]      [ footage          ]     [ KEY PHRASE       ]
-[ KEY PHRASE       ]     [ FOOTAGE (loop)   ]      [ plate            ]     [ plate            ]
-[ plate            ]     [ plate over it    ]      [ footage          ]     [ panel            ]
-```
+Shot types: A top split (default); B bottom split (loop); C full bleed; D pointer (footage with a ring, the seam, the key phrase, the plate).
 
 ## 7. Motion
 
@@ -148,11 +138,8 @@ Order the clips with `--order`, trim each with `--trim`, and size `--segment` so
 
 ## 11. Reference frames
 
-Saved in this style's package folder, not installed into projects (the recipe in your project is `starter.html`): look at them before drawing.
-- `ref-1.jpg`: top split. Copy the hard seam, the key phrase in the panel, the plate.
-- `ref-2.jpg`: a later sentence, the dots filling, the footage cut to another clip.
-- `ref-3.jpg`: the bottom split with a gameplay-style loop under the point.
-- `ref-4.jpg`: full bleed with the scrim and the plate.
+Package folder only, not installed: look at them before drawing.
+- `ref-1.jpg`: top split. Copy the hard seam, the key phrase in the panel, the plate. `ref-2.jpg`: a later sentence, dots filling, another clip. `ref-3.jpg`: bottom split with a gameplay loop. `ref-4.jpg`: full bleed with scrim and plate.
 
 ## 12. Reference implementation
 
@@ -183,7 +170,7 @@ Final checklist on the 12-frame contact sheet (`ffmpeg -v error -y -i "videos/<f
 - The seam is straight at the middle; the panel is dark with its glow.
 - One large key phrase per tile, inside the safe area, above the plate.
 - The plate is in the same place in every tile, the active word yellow.
-- Nothing readable in the AI label corner; no one else's footage, logo or music.
+- No one else's footage, logo or music.
 
 Pitfalls: a clip shorter than the film freezes on its last frame (`frames.frozen` counts it): run `prep-footage.py` again with `--timing`. A scene folder over 50 MB is refused: lower `--max-mb`. Very dark footage under the plate is fine (the plate carries the contrast); bright footage under the tag needs the scrim.
-- Numbers on screen match what the voice says (read each number on the contact sheet against the script).
+- Numbers on screen match what the voice says.

@@ -2,100 +2,100 @@
   "source": "vfreyai/vfrey-skills",
   "skills": {
     "vfrey": {
-      "hash": "9b9fdf69dc1bc072",
-      "files": 30
+      "hash": "7ab93dafd4df8d08",
+      "files": 29
     },
     "vfrey-style-blueprint": {
-      "hash": "db73694a4895d63c",
+      "hash": "8fd9f6fde140f27e",
       "files": 10
     },
     "vfrey-style-comic-halftone": {
-      "hash": "8ece1ee922c1d1a6",
-      "files": 11
-    },
-    "vfrey-style-data-story": {
-      "hash": "b16ed636490861e8",
+      "hash": "88a07cd30afde79c",
       "files": 12
     },
+    "vfrey-style-data-story": {
+      "hash": "0eb2cc7bd1809835",
+      "files": 13
+    },
     "vfrey-style-flat-2d": {
-      "hash": "f6513a2657818ee3",
-      "files": 10
+      "hash": "26e43cd791ecc176",
+      "files": 11
     },
     "vfrey-style-footage-split": {
-      "hash": "b60b6d249cbb5a6d",
+      "hash": "a758a589485cd238",
       "files": 11
     },
     "vfrey-style-isometric": {
-      "hash": "995a23a607bfcac9",
-      "files": 10
+      "hash": "5997d0be112422b5",
+      "files": 11
     },
     "vfrey-style-kinetic-type": {
-      "hash": "f53acff20e26c4f8",
-      "files": 11
+      "hash": "ccc5d5337b21e0fe",
+      "files": 13
     },
     "vfrey-style-low-poly": {
-      "hash": "bdbc1fcbcd3e5887",
-      "files": 11
-    },
-    "vfrey-style-map-documentary": {
-      "hash": "eab7f07624bdbc9e",
-      "files": 11
-    },
-    "vfrey-style-neon-synthwave": {
-      "hash": "ed3a910b6ae92382",
-      "files": 11
-    },
-    "vfrey-style-noir": {
-      "hash": "021655362f13f366",
-      "files": 10
-    },
-    "vfrey-style-one-line": {
-      "hash": "44c81b887bdc4a8c",
-      "files": 10
-    },
-    "vfrey-style-paper-cutout": {
-      "hash": "a0994a9eca51b340",
-      "files": 11
-    },
-    "vfrey-style-parallax-25d": {
-      "hash": "cf63ab3199703d57",
-      "files": 11
-    },
-    "vfrey-style-pixel-art": {
-      "hash": "718e2967b9a1ec96",
-      "files": 10
-    },
-    "vfrey-style-post-comments": {
-      "hash": "87879ceb8b4cdbe1",
-      "files": 10
-    },
-    "vfrey-style-real-3d": {
-      "hash": "b9b0e718e2179168",
+      "hash": "1db006ee0f97b42f",
       "files": 12
     },
+    "vfrey-style-map-documentary": {
+      "hash": "3ff6ccd75ea4e554",
+      "files": 12
+    },
+    "vfrey-style-neon-synthwave": {
+      "hash": "61a654063d35df0b",
+      "files": 12
+    },
+    "vfrey-style-noir": {
+      "hash": "bc53c80e82c99e93",
+      "files": 11
+    },
+    "vfrey-style-one-line": {
+      "hash": "a3a077fcd98d33c4",
+      "files": 11
+    },
+    "vfrey-style-paper-cutout": {
+      "hash": "77de19a7d69f882c",
+      "files": 12
+    },
+    "vfrey-style-parallax-25d": {
+      "hash": "82c3d993ce4181f3",
+      "files": 12
+    },
+    "vfrey-style-pixel-art": {
+      "hash": "c0a9a00f44a14a42",
+      "files": 11
+    },
+    "vfrey-style-post-comments": {
+      "hash": "c34f1052f9b0ba9e",
+      "files": 11
+    },
+    "vfrey-style-real-3d": {
+      "hash": "e1274f6a07776e96",
+      "files": 14
+    },
     "vfrey-style-screen-demo": {
-      "hash": "99495c79785c7722",
-      "files": 10
+      "hash": "be2bb15af5dc5384",
+      "files": 11
     },
     "vfrey-style-soft-gradient": {
-      "hash": "42110d1c36677d57",
+      "hash": "bc489b0972643087",
       "files": 10
     },
     "vfrey-style-storybook": {
-      "hash": "c7baf752f4b07142",
-      "files": 10
+      "hash": "7295a1ee05da0b5f",
+      "files": 11
     },
     "vfrey-style-terminal": {
-      "hash": "448175540f41b9cd",
-      "files": 10
+      "hash": "7306ca1ab96c7555",
+      "files": 11
     },
     "vfrey-style-vintage-newspaper": {
-      "hash": "679eed954f4ce4ea",
-      "files": 10
+      "hash": "3c9bb2ca83e50d7b",
+      "files": 11
     },
     "vfrey-style-whiteboard-sketch": {
-      "hash": "daa999678b814017",
-      "files": 11
+      "hash": "a190eb3d06cc44f0",
+      "files": 12
     }
   }
 }

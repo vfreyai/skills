@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- vfrey style rules: change the hero picture on every script line and finish before the line ends (no hold past 3 s); the only numeral on a frame is the one that line says (no count-up through other values); frame 0 already shows a whole word and a picture of the first noun (nothing still entering). Keep scene graphics out of the bottom-right corner: the AI label owns it. -->
+<!-- vfrey style rules: change the hero picture on every script line and finish before the line ends (no hold past 3 s); the only numeral on a frame is the one that line says (no count-up through other values); frame 0 already shows a whole word and a picture of the first noun (nothing still entering). -->
 <!-- vfrey-demo (vfrey-style-terminal): the example video's own words and numbers. Replace every one with words and figures from your script, or remove it, before you render: vfrey rejects a video that still shows one and lists them all.
      ["audit --topic placeholder", "k7#Qp$2m", "PLACEHOLDER label", "PLACEHOLDER second row", "PLACEHOLDER one-line takeaway", "one-line takeaway", "roll --dice 4", "list.txt", "alpha", "bravo", "cedar", "delta", "ember", "fable", "gamma", "harbor", "indigo", "juniper", "PLACEHOLDER tally", "compute --years", "42,000", "YEARS", "PLACEHOLDER caption for the number", "PLACEHOLDER STATED ASSUMPTION", "PLACEHOLDER where the number comes from", "read value (PLACEHOLDER)", "check failed: ALERT", "second value ok", "list loaded", "4 items picked", "compute started", "result: 42,000", "PLACE", "HOLDER", "WORDS", "HERE", "65", "90"] -->
 <!-- vfrey-keep (vfrey-style-terminal): the style's own chrome, the same in every video (not demo text, keep or restyle it). ["tty1: session open", "ASSUMPTION", "ALERT", "voice", "log", "load", "term", "unit", "one", "two", "three"] -->
@@ -384,7 +384,7 @@ function chrome(t, k) {
     const v = 0.5 + 0.5 * Math.sin(t * (2.1 + hash(i) * 3) + i * 1.7) * Math.sin(t * 0.9 + i * 0.5), lv = 1 + Math.floor(clamp(v * 0.6 + 0.4 * hash(i * 9 + Math.floor(t * 6))) * 4.99);
     for (let r = 0; r < lv; r++) put(31.5 + i, 44.4 - r, r === lv - 1 ? "▄" : "█", { c: r === lv - 1 ? "g" : r > 1 ? "d" : "k" });
   }
-  // status line (the AI label sits to its right)
+  // status line
   put(0.4, 45.7, " term ", { c: "g", inv: true });
   const mm = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
   put(7.4, 45.7, (k + 1) + "/3 " + TABS[k], { c: "g" }); put(19, 45.7, mm, { c: "d" });

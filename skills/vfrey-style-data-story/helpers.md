@@ -26,7 +26,7 @@ Paste what you need into `scenes/<idea>/index.html`. Copy `datadesk.js` next to 
   .cell .k { position:absolute; left:0; top:16px; font-size:28px; }
   .cell .v { position:absolute; left:0; top:78px; font-size:84px; line-height:1; letter-spacing:-.04em; white-space:nowrap; }
   .cell .v small { font-size:36px; letter-spacing:0; color:var(--mute); margin-left:6px; } .cell .v.acc { color:var(--accent); }
-  #src { position:absolute; left:60px; width:610px; font-size:23px; line-height:1.3; color:var(--mute); }   /* the AI-GENERATED label owns the bottom-right */
+  #src { position:absolute; left:60px; width:610px; font-size:23px; line-height:1.3; color:var(--mute); }
   #capplate { position:absolute; left:40px; width:1000px; background:var(--ink); opacity:0; }
   #captions { position:absolute; left:72px; width:936px; display:flex; align-items:center; justify-content:center; }
   #captions.vf-captions { justify-content:center !important; }   /* vfrey sets the block to the bottom of its box; centre it on the plate */

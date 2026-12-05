@@ -107,7 +107,7 @@ const frameSvg = $("#frame");
 })();
 ```
 
-The markers lie on the left of the tray; the bottom-right corner stays clear for the `AI-GENERATED` label.
+The markers lie on the left of the tray.
 
 ## Hand-written captions on the note
 

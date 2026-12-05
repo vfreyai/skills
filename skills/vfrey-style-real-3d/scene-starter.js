@@ -102,9 +102,13 @@ function makeDust(seed, n, B) {
 const dust = [makeDust(5, 900, 3), makeDust(9, 900, 80)];
 
 // ---------- bloom: a 4x MSAA half-float target (without MSAA the edges alias); no OutputPass, the shaders output display colours ----------
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
-composer.setPixelRatio(1); composer.setSize(W, H);
-composer.addPass(new RenderPass(scene, camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.6, 0.92));   // strength, radius, threshold
+// `vfrey.draft` is true for `render --draft` and `tick --draft` (480p, 12 fps, a throwaway to check the film): skip the composer, which is most of the extra cost. The look is the same without the glow and the MSAA.
+const DRAFT = vfrey.draft === true;
+const composer = DRAFT ? null : new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+if (composer) {
+  composer.setPixelRatio(1); composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.6, 0.92));   // strength, radius, threshold
+}
 
 // ---------- camera shots: { t, F focus, dir focus-to-camera, D distance }, in increasing time ----------
 const shots = [];
@@ -160,7 +164,7 @@ function render(t) {
     g.el.style.transform = `translate(${x.toFixed(1)}px, ${(pr.y - edge * 0.6).toFixed(1)}px)`; }
   // HUD: a label and a number computed from the scene (here, how far the camera's focus is from the light), never typed in
   hudLab.textContent = "FROM THE STAR"; hudVal.textContent = sh.F.distanceTo(LIGHT_POS).toFixed(1) + " u";
-  renderer.clear(); composer.render();
+  renderer.clear(); if (composer) composer.render(); else renderer.render(scene, camera);
 }
 
 // ---------- drive it from the vfrey timeline. `modifiers` runs on every seek; a tween callback does not fire on a seek. ----------

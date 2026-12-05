@@ -88,7 +88,8 @@ Paste the page shell, then the blocks as one `scene.js` (the shell loads it). `t
 
 ## Timing, widgets, entrances, exits and sway
 
-A widget is an outer point (placed, entered, moved) holding an inner point (floats and sways). Opacity is only ever tweened on the children, never on the widget: an ancestor with opacity or a filter turns `backdrop-filter` off and the glass goes clear.
+Opacity is only ever tweened on the children, never on the widget: an ancestor with opacity or a filter turns `backdrop-filter` off and the glass goes clear.
+
 
 ```js
 const tl = vfrey.timeline();
@@ -107,9 +108,7 @@ const R = (cx, cy, w, h) => `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}
 let uidN = 0; const uid = () => "g" + (++uidN);
 const bg = document.getElementById("bg"), bokeh = document.getElementById("bokeh"), stage = document.getElementById("stage"), fore = document.getElementById("fore");
 
-/* A widget is an outer point (placed, entered, moved) holding an inner point (floats and sways). Children sit around the point.
-   Opacity is only ever tweened on the children, never on the widget: an ancestor with opacity or a filter stops backdrop-filter
-   from seeing the background, and the glass goes clear for the length of the fade. */
+/* A widget is an outer point (placed, entered, moved) holding an inner point (floats and sways); children sit around it. */
 function widget(cx, cy, z = 5, parent = stage) {
   const o = $(parent, "w", `left:${cx}px;top:${cy}px;width:0;height:0;z-index:${z};visibility:hidden;`);
   const i = $(o, "w", "left:0;top:0;width:0;height:0;");
@@ -136,7 +135,7 @@ function sway(w, seed, amp = 12, ry = 5) {
 
 ## Mesh-gradient moods, bokeh, parallax
 
-Each mood is a layer of a linear base plus big radial blobs that drift on their own loops; `phase(name, t)` cross-fades to the next. Define `dockTo` (the little mood dock) before the first `phase()` call: a missing helper kills the script and leaves a bare gradient. The `.ph` layers need the z-index lines in the shell (`#bg` isolated).
+Each mood is a layer of a linear base plus drifting radial blobs; `phase(name, t)` cross-fades to the next. Define `dockTo` (the mood dock) before the first `phase()` call: a missing helper kills the script and leaves a bare gradient. The `.ph` layers need the shell's z-index lines (`#bg` isolated).
 
 ```js
 const dockTo = () => {};                              // replace with the dock's own update
@@ -182,7 +181,7 @@ function phase(name, t, dur = 1.8) { const old = layers[curPhase], L = layers[na
 
 ## Glossy icon recipe and a glass card
 
-A radial body lit from the top left, a darker bottom radial for volume, a white rim stroke and a highlight ellipse. Use it for every icon. A card is `.glass` (CSS in the shell) inside a widget.
+Radial body lit top left, darker bottom radial, white rim stroke, highlight ellipse: use it for every icon. A card is `.glass` (shell CSS) inside a widget.
 
 ```js
 /* ---------- glossy icons (SVG strings) ---------- */

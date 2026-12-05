@@ -29,7 +29,7 @@
       .fig { position: absolute; left: 50%; width: calc((360 + 140 * var(--mix)) * var(--u)); height: calc((360 + 140 * var(--mix)) * 1.3 * var(--u)); top: calc((1010 + (640 - 1010) * var(--mix)) * var(--u)); transform: translateX(-50%); }
       .fig img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       .fig img.on { opacity: 1; }
-      #captions { position: absolute; left: var(--vf-safe-left); right: var(--vf-safe-right); bottom: var(--vf-caption-bottom); height: calc(250 * var(--u)); }
+      #captions { position: absolute; left: var(--vf-safe-left); right: var(--vf-safe-right); top: var(--vf-caption-at); height: var(--vf-caption-h); }
     </style>
   </head>
   <body>
@@ -67,6 +67,11 @@
         });
         shown = pose;
       });
+      // The two pictures sway gently while the voice goes on. Two lines in a row share one pose (the figure does not change), so without
+      // this the picture held still for over 8 s under the voice and failed the product's own frames.still check.
+      const speechEnd = vfrey.line(lines.length - 1).end;
+      const sway = Math.max(1, Math.floor((speechEnd - openingEnd) / 1.2));
+      tl.to(".pic", { yPercent: 3, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: sway - 1 }, openingEnd);
       vfrey.captions("#captions", { style: "box" });
     </script>
   </body>
