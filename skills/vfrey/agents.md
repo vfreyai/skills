@@ -2,7 +2,7 @@
 
 Read this when the skill is not showing up, or when the agent you run in differs from Claude Code. Back to `SKILL.md`.
 
-The skill is plain Agent Skills files: `SKILL.md` plus the files next to it. It never needs a particular tool name. Where it says "run", use your shell tool; where it says "read", use your file-reading tool; where it says "ask", ask the person in the conversation and wait. If your agent has no way to ask (a headless or one-shot run), stop and say what you would do instead of guessing.
+The skill is plain Agent Skills files. It never needs a particular tool name. "Run" is your shell tool, "read" your file tool, "ask" means ask the person and wait. If your agent has no way to ask (a headless or one-shot run), stop and say what you would do instead of guessing.
 
 | Agent | Where the skill lives | After installing |
 | --- | --- | --- |
@@ -17,12 +17,12 @@ The skill is plain Agent Skills files: `SKILL.md` plus the files next to it. It 
 | Continue | `.continue/skills/vfrey/` (project, a link) or `~/.continue/skills/vfrey/` | Restart Continue or `cn`. |
 | Qwen Code, Junie, Augment (Auggie), GitHub Copilot, Roo Code, Kilo Code, OpenCode, goose, Amp, Zed, Crush, Factory Droid, Warp, Devin (Windsurf) | `.agents/skills/vfrey/` (project) or `~/.agents/skills/vfrey/` | Start a new session (Copilot CLI: `/skills reload`; Kilo Code: `/reload`; Qwen Code and Zed pick it up live). |
 
-A project keeps one real copy of each skill in `.agents/skills/`, which most agents read; when Claude Code, Kiro, Cline or Continue is one of the project's agents, its own folder (`.claude/skills/`, `.kiro/skills/`, `.cline/skills/`, `.continue/skills/`) holds a link to that copy (one of them alone gets the copy in its own folder). The project's agents are listed in `vfrey.json` (`agents`): `npx vfrey agents` shows them, `npx vfrey agents add <agent>` or `remove <agent>` changes them, and `npx vfrey agents clean` removes vfrey's own unedited copies from folders no picked agent reads. `npx vfrey skill install --agent <agent|all>` (`npx vfrey skill --help` lists every agent name) installs into your home folder outside a project, and `npx vfrey skill uninstall` removes it. `npx vfrey doctor` says which agents a project is set up for and when an installed copy is older than the vfrey you run.
+A project keeps one real copy in `.agents/skills/`; Claude Code, Kiro, Cline and Continue get a link in their own folder (or the copy, when one of them is the only agent). The agents are `agents` in `vfrey.json`: `npx vfrey agents` shows them, `npx vfrey agents add <agent>` or `remove <agent>` changes them, `npx vfrey agents clean` removes vfrey's unedited copies from folders no picked agent reads. Outside a project `npx vfrey skill install --agent <agent|all>` installs into your home folder (`npx vfrey skill --help` lists the names); `npx vfrey skill uninstall` removes it. `npx vfrey doctor` names the project's agents and an outdated copy.
 
 ## Differences that matter
 
-- Starter prompts: Codex shows three on the plugin page; the others have none. They are plain requests ("make a video about X", "find creators who review Y"), which is also how to test that the skill loads.
-- Commands that wait: a render takes minutes. Run it in the foreground if your shell tool allows a long command, otherwise start it in the background and poll `npx vfrey videos`. Never start the dashboard any way but `npx vfrey open`.
-- Images and video you make yourself: only the "Made by your agent" engine (`agent-video.md`) needs your own image or video tools. If your agent has none, say so and offer another engine (`engines.md`).
-- Chat apps (ChatGPT, Claude.ai) cannot run commands. They use vfrey's MCP server instead (see `SKILL.md`, last paragraph).
-- Gemini CLI: Google's docs say unpaid-tier and Google One users moved to Antigravity on 18 June 2026. If the person is on Antigravity, install the skill with `npx vfrey skill install --agent antigravity` (or `npx vfrey agents add antigravity` in a project) and check it loads.
+- Test that the skill loads with a plain request ("make a video about X").
+- A render takes minutes and `tick` returns only when it is done. Claude Code and similar shells move any call over 2 to 3 minutes to the background (raising `timeout` does not stop it) and then wait for a notification, so you sit idle: start the run yourself in the background with a log and an `exit` marker (`(npx vfrey tick ...; echo "exit $?") > tick.log 2>&1 &`) and poll with short foreground calls of at most 90 s (`for i in $(seq 18); do grep -q '^exit ' tick.log && break; sleep 5; done; tail -5 tick.log`), working on the next step between polls. Never use `Monitor` or a long `sleep` for it, and never start a second copy. Never start the dashboard any way but `npx vfrey open`.
+- Only the "Made by your agent" engine (`agent-video.md`) needs your own image or video tools; without them, say so and offer another engine.
+- Chat apps (claude.ai, ChatGPT) cannot run vfrey's commands on the person's computer, even where they can run code in their own sandbox; they use the MCP server, which has research tools and does not make videos (`SKILL.md`, last paragraph).
+- Gemini CLI unpaid-tier and Google One users moved to Antigravity on 18 June 2026. If the person is on Antigravity, install with `npx vfrey skill install --agent antigravity` (or `npx vfrey agents add antigravity` in a project) and check it loads.

@@ -1,6 +1,6 @@
 # Low-poly 3D: code to copy
 
-The three.js plumbing (install, bundle, page shell, the `modifiers` proxy tween, the on-screen error box) is the Real 3D style's: read `vfrey-style-real-3d` (`SKILL.md`, `helpers.md`, `scene-starter.js`) first and do not repeat it. This file holds what is specific to the low-poly look. Put the blocks in `src/scene.js` (bundled to `scenes/<idea>/scene3d.js` as the Real 3D helpers describe) and use the page shell below, which replaces that style's shell. Globals from the page: `vfrey`, `gsap`, `tl`.
+The three.js plumbing (install, bundle, page shell, the `modifiers` proxy tween, the on-screen error box) is the Real 3D style's: read `vfrey-style-real-3d` (`SKILL.md`, `helpers.md`, `scene-starter.js`) first and do not repeat it. Put these blocks in `src/scene.js` (bundled to `scenes/<idea>/scene3d.js`) and use the page shell below instead of that style's shell. Globals from the page: `vfrey`, `gsap`, `tl`.
 
 ## Page shell
 
@@ -48,7 +48,7 @@ The three.js plumbing (install, bundle, page shell, the `modifiers` proxy tween,
 
 ## Kit: palette, renderer, one colour per triangle, warp
 
-`P` turns any geometry into non-indexed triangles with one colour each (a hex or a function of the triangle's centre and normal) plus a small brightness jitter; `warp` bends vertices by a function of position so shared corners stay together. One `MeshStandardMaterial` with `vertexColors` and `flatShading` serves nearly everything.
+`P` turns any geometry into non-indexed triangles with one colour each (a hex or a function of the triangle's centre and normal) plus a small brightness jitter; `warp` bends vertices by a function of position. One `MeshStandardMaterial` with `vertexColors` and `flatShading` serves nearly everything.
 
 ```js
 import * as THREE from "three";
@@ -114,7 +114,7 @@ const pick = (arr, k) => arr[Math.floor(clamp(k, 0, 0.9999) * arr.length)];
 
 ## Timing from the voice, diagram lines and wedge
 
-`Line2` gives constant-width lines (plain GL lines are 1 px); `setLine` rewrites a solid line's points in place so animating it allocates nothing. Cue everything from line starts and words, never typed seconds.
+`setLine` rewrites a solid line's points in place so animating it allocates nothing. Cue everything from line starts and words, never typed seconds.
 
 ```js
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -146,7 +146,7 @@ function wedge(n, color, opacity) {   // a translucent pie slice whose points ar
 
 ## Sky dome, light, floating island
 
-The hemisphere light (pink from below) fills every shadow with colour; one warm directional light casts the soft shadows. The island is an icosphere pressed flat on top onto `groundY` and pulled into a jagged point below, coloured by height and slope. Place every prop with the same `groundY`.
+The hemisphere light (pink from below) fills shadows; one warm directional light casts them. The island is an icosphere pressed flat onto `groundY` and pulled to a jagged point below. Place every prop with the same `groundY`.
 
 ```js
 const sceneOut = new THREE.Scene(); sceneOut.background = new THREE.Color(C.fog); sceneOut.fog = new THREE.Fog(C.fog, 26, 95);
@@ -188,7 +188,7 @@ isle.add(tree);
 
 ## Camera shots and the frame function
 
-Shots are `{ t, F, dir, D, off }` blended with `inOutCubic` (distance blended geometrically, plus a small handheld drift in `setCam`). `off` pushes the focus up out of the caption band with `setViewOffset`. `render(t)` is a pure function of `t`; the proxy tween calls it on every seek.
+Shots are `{ t, F, dir, D, off }` blended with `inOutCubic` (distance geometrically, small handheld drift in `setCam`). `off` pushes the focus up out of the caption band with `setViewOffset`. `render(t)` is a pure function of `t`; the proxy tween calls it on every seek.
 
 ```js
 // ---------- cameras ----------

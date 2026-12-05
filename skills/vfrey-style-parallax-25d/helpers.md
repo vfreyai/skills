@@ -1,6 +1,6 @@
 # 2.5D pixel diorama: the toolkit
 
-`diorama.js` next to this file is the toolkit: plain WebGL2 in one classic script, no packages, no network, no build step. `npx vfrey styles start parallax-25d scenes/<idea>` copies it into your scene folder with the starter. Load it after `vfrey.js` and write your scene in a second script. All sizes are in metres; y is up; the default camera looks toward -z, so the faces at +z are the fronts.
+`diorama.js` is the toolkit: plain WebGL2 in one classic script, no packages, no network, no build step. `npx vfrey styles start parallax-25d scenes/<idea>` copies it into your scene folder with the starter. Load it after `vfrey.js`; write your scene in a second script. All sizes are in metres; y is up; the default camera looks toward -z, so the faces at +z are the fronts.
 
 ## The page
 
@@ -97,4 +97,4 @@ D.render(t < cuts[0] ? square : t < cuts[1] ? oven : tower, cam, t, { blurAll, d
 
 ## Rendering and cost
 
-Each frame draws a 4096 px sun shadow map, the 4x multisampled picture, two blur levels for the tilt-shift and an eighth-size bloom. On an Apple Silicon Mac a 33 s 1080 x 1920 film renders in about 40 s. Build the worlds once at load (geometry is batched per material); only nodes, sprites, lights and the camera change per frame.
+Each frame draws a 4096 px sun shadow map, the 4x multisampled picture, two blur levels for the tilt-shift and an eighth-size bloom (a 33 s 1080 x 1920 film renders in about 40 s on an Apple Silicon Mac). Build the worlds once at load (geometry is batched per material); only nodes, sprites, lights and the camera change per frame.

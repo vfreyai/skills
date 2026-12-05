@@ -1,6 +1,6 @@
 # Motion recipes
 
-Copy the idea, not the numbers; change the ease, distance and timing for the idea at hand. All of this runs inside the single `const tl = vfrey.timeline()` and is cued with `vfrey.onLine`, `vfrey.onWord` or `vfrey.at`. Elements start hidden in CSS. A `gsap.set(...)` made while the scene builds (also inside `vfrey.onLine`) applies at once, even under `gsap.defaults({ immediateRender: false })`, so the full MP4 and `render --frame` show the same frame.
+Copy the idea, not the numbers. Everything runs on the one `const tl = vfrey.timeline()`, cued with `vfrey.onLine`, `vfrey.onWord` or `vfrey.at`; elements start hidden in CSS. A `gsap.set(...)` made while the scene builds applies at once (even under `immediateRender: false`), so the MP4 and `render --frame` match.
 
 ## Arrivals (choose a different one per beat)
 
@@ -42,11 +42,11 @@ vfrey.onWord(4, (tl, t) =>
 tl.fromTo("#fill", { scaleY: 0 }, { scaleY: 0.64, transformOrigin: "50% 100%", duration: 0.7, ease: "power4.out" }, t);
 ```
 
-Only show a number that is in the script or that you are certain of. A chart is a picture of what the voice says, not new claims.
+Only show numbers the script says; a chart pictures the voice, it adds no claims.
 
 ## Camera moves on a wrapper
 
-Put the whole scene (or a stage) in `#world` and move that. A punch-in: `tl.to("#world", { scale: 1.12, x: -40, y: -60, duration: 0.5, ease: "power2.inOut" }, t)`. A hard cut inside a scene is a punch-in plus a content swap on the same frame, with matching direction on both sides. Transform-origin is set once, in CSS.
+Move a `#world` wrapper: `tl.to("#world", { scale: 1.12, x: -40, y: -60, duration: 0.5, ease: "power2.inOut" }, t)`. A hard cut is a punch-in plus a content swap on one frame. Set transform-origin once, in CSS.
 
 ## Transitions
 
@@ -63,18 +63,18 @@ Mirror eases across a seam: `power3.in` going out, `power3.out` coming in.
 
 ### Shader transitions between shots (HTML scenes only)
 
-GPU transitions (glitch, zoom blur, warp, iris, light leak and more) between full-frame shots; `npx vfrey scene transitions` lists them. Stack the shots as sibling `<div>`s in `#root` (each fills the frame), load `<script src="vfrey/transitions.js"></script>` before `vfrey/vfrey.js`, then cue each seam. Calls chain (shot A to B, then B to C), may not overlap, and are driven by the scene's timeline, so frames are the same on every render:
+GPU transitions between full-frame shots (`npx vfrey scene transitions` lists them). Stack the shots as sibling `<div>`s in `#root`, load `<script src="vfrey/transitions.js"></script>` before `vfrey/vfrey.js`, and cue each seam; calls chain (A to B, B to C) and may not overlap:
 
 ```js
 vfrey.transition("#shot-a", "#shot-b", { type: "cross-warp-morph", at: 3.2, duration: 0.7 });
 vfrey.transition("#shot-b", "#shot-c", { type: "glitch", at: 7.5, duration: 0.5 });
 ```
 
-The runtime paints a status panel ("Sampling animated scene frames...") over the page while it prepares the transitions. While vfrey checks a scene the runtime does not build it at all (it reads a read-only flag vfrey sets), so no check has anything of the runtime's to skip: every element and every shadow root a scene draws is read, and a Fix about text you did not write is about your own scene. Place `at` with `vfrey.line(i).start` to cut on a spoken line. Animate each shot's contents as usual on `tl` (both shots keep playing through the seam). Use a type per seam with a cause, about 0.4 to 0.8 s, never every beat; `crossfade` is the quiet one. A `--frame` of a scene with transitions renders the clip up to that frame, so it takes about as long as a short render. Remotion scenes cannot use them (`✗` with a Fix); use `interpolate()` there.
+A check's Fix about text you did not write is about your own scene (the runtime builds nothing while vfrey checks). Place `at` with `vfrey.line(i).start`; animate each shot on `tl` as usual. Use a type per seam with a cause, about 0.4 to 0.8 s, never every beat; `crossfade` is the quiet one. A `--frame` here renders the clip up to that frame (slow). Not in Remotion (`✗`); use `interpolate()` there.
 
 ## Exits
 
-One smooth motion, 40 to 50 % shorter than the entrance: blur-and-fade 0.13 to 0.25 s, or move with the scene's own transition. Finish with a hard kill so no stale frame lingers: `tl.set("#panel", { opacity: 0 }, end)`.
+One motion, 40 to 50 % shorter than the entrance (blur-and-fade 0.13 to 0.25 s), then a hard kill: `tl.set("#panel", { opacity: 0 }, end)`.
 
 ## Common faults
 
@@ -87,6 +87,4 @@ One smooth motion, 40 to 50 % shorter than the entrance: blur-and-fade 0.13 to 0
 | Everything lands at once | every cue uses the same `t`; stagger or use different lines |
 | A block shows too early | `vfrey.block` never called for it (it plays from `data-start` 0) |
 | Nothing visible in the still at 2.5 s | the element's entrance is later than that; render a frame after its cue |
-| An SVG group jumps to the top-left corner when it moves | it has its own `transform` attribute, which GSAP replaces |
-
-To animate inline SVG art, put the position on a parent `<g transform>` and animate the child; animating a group that has a `transform` attribute throws it to the origin.
+| An SVG group jumps to the top-left corner when it moves | it has its own `transform` attribute, which GSAP replaces: move a parent `<g transform>`'s child |

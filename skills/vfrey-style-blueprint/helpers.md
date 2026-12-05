@@ -1,6 +1,6 @@
 # Blueprint: code to copy
 
-One big SVG sheet is the whole world; a camera is the `viewBox`. Paste the page shell, then the blocks as one `scene.js` (the shell loads it). `tl` is `vfrey.timeline()`. The frame is split top to bottom: the sheet viewport (`1080 x 1336`), a note strip with the captions, and the title block. Move the strip and block if the person's caption position is not the bottom (`vfrey.captionBox`).
+One SVG sheet is the world; the camera is the `viewBox`. Paste the page shell, then the blocks as one `scene.js` (the shell loads it). `tl` is `vfrey.timeline()`. Top to bottom: sheet viewport (`1080 x 1336`), note strip with the captions, title block. Move the strip and block if the person's caption position is not the bottom (`vfrey.captionBox`).
 
 ## Page shell
 
@@ -17,7 +17,6 @@ One big SVG sheet is the whole world; a camera is the `viewBox`. Paste the page 
   #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"JetBrains Mono", monospace; color:#f2fbff; background:#0b3380; }
   #sheet { position:absolute; left:0; top:0; width:1080px; height:1336px; overflow:hidden; }
   #w { position:absolute; left:0; top:0; width:1080px; height:1336px; --k:2.3; --ph:0; }
-  /* linework: every stroke width is in screen pixels via --k (world units per pixel) */
   .o { fill:none; stroke:#f2fbff; stroke-width:calc(var(--k)*3.4px); stroke-linejoin:round; stroke-linecap:round; }
   .o2 { fill:none; stroke:#f2fbff; stroke-width:calc(var(--k)*2px); stroke-linejoin:round; stroke-linecap:round; }
   .c { fill:none; stroke:#8fdcff; stroke-width:calc(var(--k)*1.4px); opacity:.6; }
@@ -84,7 +83,7 @@ One big SVG sheet is the whole world; a camera is the `viewBox`. Paste the page 
 
 ## Setup, defs (grid, hatching, arrowheads), draw-on helpers
 
-Every stroke width and text size uses `--k` (world units per screen pixel) so lines stay crisp and constant at any zoom. Each path has `pathLength="1"` and the `dr` class (dashed so it can be drawn on by tweening `strokeDashoffset`). The word helper `W(regex, line)` returns a spoken word's start time.
+Every stroke width and text size uses `--k` (world units per screen pixel). Each path has `pathLength="1"` and the `dr` class (dashed, drawn on by tweening `strokeDashoffset`). `W(regex, line)` returns a spoken word's start time.
 
 ```js
 const T = vfrey.timing, tl = vfrey.timeline();
@@ -138,7 +137,7 @@ svg.innerHTML = defs + L.grid + L.crease + L.frame + L.cons + L.out;
 
 ## Camera by viewBox, keyframes, flowing arrows
 
-`cam` is a proxy `{x, y, w}`; `apply()` writes the `viewBox` and the CSS variables, and one tween per key moves it from the previous key (a `fromTo`, so seeking is safe). `--ph` is one global linear phase: dashed force arrows (class `fa`, `stroke-dashoffset` from `--ph`) flow forward at a constant screen speed at any zoom.
+`cam` is a proxy `{x, y, w}`; `apply()` writes the `viewBox` and the CSS variables, and one tween per key moves it from the previous key (a `fromTo`, so seeking is safe). `--ph` is one global linear phase: dashed force arrows (class `fa`) flow at a constant screen speed at any zoom.
 
 ```js
 const HH = 1336 / 1080;
@@ -171,7 +170,7 @@ document.querySelectorAll(".dr").forEach((el, i) => tl.fromTo(el, { strokeDashof
 
 ## Drafting tools as transitions, captions on the note strip
 
-A T-square slides down the sheet, a set square across it, a compass sweeps an arc about a needle point; cut the camera underneath while a tool covers the screen. Time each from the gap between lines (`lineStart`, `lineEnd` from `vfrey.timing.lines`).
+Cut the camera underneath while a tool covers the screen. Time each from the gap between lines (`lineStart`, `lineEnd` from `vfrey.timing.lines`).
 
 ```js
 const tools = E("tools");

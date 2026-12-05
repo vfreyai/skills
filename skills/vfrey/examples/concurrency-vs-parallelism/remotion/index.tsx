@@ -4,7 +4,7 @@
 // proportions at 9:16 whatever the pixel size. It is a portrait arrangement; for a wide or square frame plan a new one
 // (scenes/craft.md, section 2) and branch on useFrame().orientation.
 import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
-import { Captions, useFrame, useTime, useTiming } from "@vfrey/scene";
+import { Captions, useCaptionBox, useFrame, useTime, useTiming } from "@vfrey/scene";
 
 const lerp = (a: number, b: number, mix: number) => a + (b - a) * mix;
 const POSE = ["shrug", "point-left", "point-left", "point-right", "point-left", "point-right", "idea"];
@@ -13,6 +13,7 @@ export default function Scene() {
   const timing = useTiming();
   const t = useTime();
   const { width, vmin, safe } = useFrame();
+  const box = useCaptionBox();
   const u = vmin / 1080; // one unit
   // The opening (big question, shrug) lasts while the first line is spoken, then the layout settles.
   const first = timing.lines[0]!;
@@ -48,7 +49,7 @@ export default function Scene() {
       <div style={{ position: "absolute", left: width / 2 - figWidth / 2, top: lerp(1010, 640, mix) * u, width: figWidth, height: figWidth * 1.3 }}>
         <Img src={staticFile(`vfrey/assets/stick-${pose}.svg`)} style={{ width: "100%", height: "100%" }} />
       </div>
-      <Captions captionStyle="box" style={{ position: "absolute", left: safe.left, right: safe.right, bottom: safe.captionBottom, height: 250 * u }} />
+      <Captions captionStyle="box" style={{ position: "absolute", left: safe.left, right: safe.right, top: box.top, height: box.height }} />
     </AbsoluteFill>
   );
 }

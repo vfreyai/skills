@@ -1,6 +1,6 @@
-# Paper cut-out: how to use the toolkit
+# Paper cut-out: the toolkit
 
-`papercut.js` next to this file is the toolkit: `npx vfrey styles start paper-cutout scenes/<idea>` copies it into your scene folder with the starter. Write your scenes in a second file. This page is the shell around it and a worked scene. Coordinates are in a 1080x1920 stage that is scaled to the frame, so numbers below are stage units, not frame pixels.
+`papercut.js` is the toolkit: `npx vfrey styles start paper-cutout scenes/<idea>` copies it into your scene folder with the starter. Write your scenes in a second file. Coordinates are stage units (a 1080x1920 stage scaled to the frame), not frame pixels.
 
 ## What is in `papercut.js`
 
@@ -93,8 +93,8 @@ slide(1, TS[1], "right"); fold(2, TS[2]); tear(3, TS[3]);   // after every scene
 ## Recipes
 
 - A pop (two stop-motion frames, not eased): `tl.set(el, { autoAlpha: 1, scale: 1.3 }, t).set(el, { scale: 1 }, t + 0.1)`.
-- Hidden until its cue: `tl.set(el, { autoAlpha: 0 }, 0)` then `tl.set` or `.to` at the cue. A `fromTo` with `autoAlpha: 1` shows its element from time 0.
+- Hidden until its cue: `tl.set(el, { autoAlpha: 0 }, 0)`, then `tl.set` or `.to` at the cue (a `fromTo` with `autoAlpha: 1` shows its element from time 0).
 - A counter: tween a plain object with a stepped ease and write the text from `vfrey.onFrame`, which runs after every seek in a render and in the preview: `tl.to(o, { n: 986, duration: 1.2, ease: "steps(12)" }, t); vfrey.onFrame(() => (el.textContent = Math.round(o.n)));`. Never write it from a tween's callback: a render seeks with events suppressed, so a callback would never run and the number would freeze.
 - A flip card: `tl.fromTo(card, { rotationX: -90, transformPerspective: 900 }, { rotationX: 0, duration: 0.4, ease: "steps(4)" }, t)`.
 - A new puppet: `const A = root(svg, x, y, scale)`, then `const hip = J(A.bl, 0, -120)`, draw the thigh with `poly(hip, ...)` around (0,0), `const knee = J(hip, 0, 60)`, and so on. Pose with `tl.set(hip, { rotation }, t)` inside `steps(t0, t1, 8, (k, t) => ...)`. Walk: hip `-amp * sin p`, knee `lift * max(0, cos p)`, the other leg half a cycle later, 8 frames a cycle.
-- A map beat: project longitude and latitude to stage units with two small functions, draw the country as one polygon and the region in the accent colour, pop a pin, and push the camera with the target as `origin`.
+- A map beat: project longitude and latitude to stage units, draw the country as one polygon and the region in the accent colour, pop a pin, push the camera with the target as `origin`.

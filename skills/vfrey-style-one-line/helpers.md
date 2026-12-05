@@ -68,7 +68,7 @@ const ls = (i) => L(i).start, le = (i) => L(i).end;
 const VB = 1920 / vfrey.frame.height, CAP_TOP = vfrey.captionBox.top * VB, CAP_BOTTOM = CAP_TOP + vfrey.captionBox.height * VB;
 const atBottom = vfrey.captionBox.position === "bottom";
 const ART_Y = atBottom ? CAP_TOP * 0.5 : vfrey.captionBox.position === "top" ? (CAP_BOTTOM + 1540) / 2 : 0.3 * 1920;   // screen y the line is centred on
-const RAIL_Y = atBottom ? CAP_BOTTOM + 96 : 1646, NOTE_Y = RAIL_Y + 60;        // marginalia under the plate, above the AI-GENERATED corner
+const RAIL_Y = atBottom ? CAP_BOTTOM + 96 : 1646, NOTE_Y = RAIL_Y + 60;        // marginalia under the plate
 $("#railLine").setAttribute("y1", RAIL_Y); $("#railLine").setAttribute("y2", RAIL_Y); $("#prog").setAttribute("cy", RAIL_Y);
 $("#endcard").style.top = (RAIL_Y - 14) / VB + "px";
 ```

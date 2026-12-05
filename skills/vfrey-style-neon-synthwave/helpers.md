@@ -1,6 +1,6 @@
 # Neon synthwave: code to copy
 
-The drawing code is in `neon.js` next to this file (light tubes, chrome titles, sky, sun, mountains, drifting grid, glitch cuts). Copy it into `scenes/<idea>/` and load it from the page. This file holds the page shell, the caption plate and a scene skeleton. Coordinates are in a `0 0 1080 1920` design space for 9:16: `neon.js` scales `#frame` to the real frame and reads the caption band from `vfrey.captionBox`, so nothing is placed from a typed pixel row except the art itself.
+The drawing code (light tubes, chrome titles, sky, sun, mountains, grid, glitch cuts) is in `neon.js` next to this file: copy it into `scenes/<idea>/` and load it from the page. This file holds the page shell, caption plate and a scene skeleton. Coordinates are in a `0 0 1080 1920` design space: `neon.js` scales `#frame` to the real frame and reads the caption band from `vfrey.captionBox`.
 
 ## Page shell: world, VHS layers, caption plate
 

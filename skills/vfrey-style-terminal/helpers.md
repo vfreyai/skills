@@ -296,7 +296,7 @@ function chrome(t, k) {
     const v = 0.5 + 0.5 * Math.sin(t * (2.1 + hash(i) * 3) + i * 1.7) * Math.sin(t * 0.9 + i * 0.5), lv = 1 + Math.floor(clamp(v * 0.6 + 0.4 * hash(i * 9 + Math.floor(t * 6))) * 4.99);
     for (let r = 0; r < lv; r++) put(31.5 + i, 44.4 - r, r === lv - 1 ? "▄" : "█", { c: r === lv - 1 ? "g" : r > 1 ? "d" : "k" });
   }
-  // status line (the AI label sits to its right)
+  // status line
   put(0.4, 45.7, " term ", { c: "g", inv: true });
   const mm = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
   put(7.4, 45.7, (k + 1) + "/" + SCENES.length + " " + TABS[k], { c: "g" }); put(19, 45.7, mm, { c: "d" });

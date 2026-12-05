@@ -1,6 +1,6 @@
 # Kinetic type: code to copy
 
-Paste what you need into `scenes/<idea>/index.html`. Positions are in a 1080 by 1920 stage (9:16; scale them for another ratio); `tl` is `vfrey.timeline()`. `npx vfrey styles measure scenes/<idea>` writes the `meas.js` table the scene loads (see "Fitting type" in `SKILL.md`). The script has `"captions": "off"`, so nothing here draws a caption.
+Paste what you need into `scenes/<idea>/index.html`. Positions are for a 1080 by 1920 stage (scale them for another ratio); `tl` is `vfrey.timeline()`. `npx vfrey styles measure scenes/<idea>` writes the `meas.js` table the scene loads.
 
 ## Page shell
 
@@ -41,7 +41,7 @@ const $ = (s) => (typeof s === "string" ? document.querySelector(s) : s);
 function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 gsap.set(".slab", { skewX: -10 });
 
-// Marble: a seeded canvas (value noise, veins from sin(x + noise)) as a data URL; apply it with `tex` in W().
+// Marble: a seeded canvas as a data URL; apply it with `tex` in W().
 function marble(base, vein, hi, seed){
   const N = 384, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), im = g.createImageData(N, N), R = rng(seed);
   const L = 48, lat = Array.from({ length: L * L }, () => R());
@@ -94,7 +94,7 @@ const marbleDrift = (o, a, dur) => tl.fromTo(o.s, { backgroundPositionX: "5%" },
 ## Shots and the slanted wipe
 
 ```js
-// Cut on the voice: a shot starts at the first word of its idea minus about 0.1 s. Grounds are flat ink, bone or red; never a gradient.
+// Cut on the voice: a shot starts at its first word minus about 0.1 s. Grounds are flat ink, bone or red; never a gradient.
 const AT = { A: 0, B: ws(lineWord(1)) - .12, C: ws(lineWord(2)) - .12 };       // one entry per shot
 const keys = Object.keys(AT), GROUND = { A: INK, B: BONE, C: INK }, ACCENT = { B: RED, C: RED };
 keys.forEach((k, i) => { const e = i < keys.length - 1 ? AT[keys[i + 1]] : D + 2; $("#s" + k).style.background = GROUND[k]; show("#s" + k, AT[k], e); });
@@ -123,7 +123,7 @@ for (let i = 1; i < keys.length; i++) wipe(AT[keys[i]], ACCENT[keys[i]], GROUND[
   const tw = ws(w0 + 4) - .03;
   tl.to(stack, { y: "-=2300", duration: .32, ease: "power3.in", stagger: .02 }, tw);   // px, not yPercent: the wrapper has no height
   tl.to(fl, { clipPath: "inset(0% 0 0 0)", duration: .3, ease: "power3.inOut" }, tw + .02);
-  const cc = layer(sh, "cam");                // the next beat sits on the flood: one long word, rotated, three echoes
+  const cc = layer(sh, "cam");                // the next beat on the flood: a rotated word, three echoes
   const t5 = ws(w0 + 5) - .1, echo = [W(cc, "echo", "I", { w: 1760, sy: 1.5, x: 300, y: 960, rot: -90, c: INK }),
     W(cc, "echo", "I", { w: 1760, sy: 1.5, x: 590, y: 960, rot: -90, stroke: BONE, sw: 5 }), W(cc, "echo", "I", { w: 1760, sy: 1.5, x: 870, y: 960, rot: -90, stroke: INK, sw: 4 })];
   echo.forEach((o, i) => slam(o, t5 + i * .1, 1.6, .3));
@@ -168,10 +168,10 @@ vfrey.onFrame(upd);   // onUpdate does not run when a render seeks; this does
 tl.fromTo(wd, { rotation: -2 }, { rotation: 2, duration: D - t0, ease: "sine.inOut" }, t0);
 ```
 
-## Paper grain (static, free in the file size)
+## Paper grain
 
 ```js
 (() => { const c = $("#grain"), g = c.getContext("2d"), im = g.createImageData(270, 480), R = rng(9); for (let i = 0; i < im.data.length; i += 4){ const v = 190 + R() * 65; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); })();
 ```
 
-Other shapes the same helpers make: a split screen (two `box` rects that `scaleY` in from top and bottom), a numeral or `?` as a 1500 px glyph (`fs: 1500`) with rings behind it (`border-radius:50%` borders that scale up and fade), a `01 / 02 / 03` counter in mono, outline copies (`stroke`) above and below a solid word as an echo, and a bone plate under a mono label.
+Other shapes from the same helpers: a split screen (two `box` rects that `scaleY` in), a numeral or `?` as a 1500 px glyph (`fs: 1500`) with rings behind it, a `01 / 02 / 03` mono counter, `stroke` copies as echoes.

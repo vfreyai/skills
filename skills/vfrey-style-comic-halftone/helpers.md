@@ -54,7 +54,7 @@ slam(PG, { a1: "t", b1a: "l", a2: "l", b2a: "b" });                 // vary the 
 ticker();
 ```
 
-Keep the bottom-right corner of the lowest row to ornament (no text, no number) and keep text out of the top 200 units. `P`, `sfx`, `box` and the burst all draw their own ink; never add a gradient.
+Keep text out of the top 200 units. `P`, `sfx`, `box` and the burst all draw their own ink; never add a gradient.
 
 ## Choreography patterns
 
